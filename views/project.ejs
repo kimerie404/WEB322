@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dim">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= project.title %></title>
+  <link href="/css/main.css" rel="stylesheet">
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <div class="container mx-auto p-4">
+    <div class="hero bg-base-200 rounded-box mb-8">
+      <div class="hero-content text-center">
+        <div class="max-w-2xl">
+          <h1 class="text-5xl font-bold"><%= project.title %></h1>
+          <p class="py-6">
+            Below, you will find detailed information about the project: <%= project.title %>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card bg-base-100 shadow-xl">
+      <figure>
+        <img src="<%= project.feature_img_url %>" alt="<%= project.title %>">
+      </figure>
+      <div class="card-body">
+        <h2 class="card-title">Introduction</h2>
+        <p><%= project.intro_short %></p>
+
+        <h2 class="card-title mt-4">Impact</h2>
+        <p><%= project.impact %></p>
+
+        <h2 class="card-title mt-4">More Information</h2>
+        <p>
+          <a href="<%= project.original_source_url %>" target="_blank" class="link link-primary">
+            Original Source
+          </a>
+        </p>
+
+        <div class="mt-4 p-4 bg-base-200 rounded-box">
+          <p id="quote">Loading quote...</p>
+        </div>
+
+        <div class="card-actions justify-end mt-4">
+          <a href="#" onclick="history.back(); return false;" class="btn btn-outline">Back</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      fetch("https://dummyjson.com/quotes/random")
+        .then(response => response.json())
+        .then(data => {
+          document.getElementById("quote").innerHTML = `"${data.quote}" - ${data.author}`;
+        })
+        .catch(() => {
+          document.getElementById("quote").innerHTML = "Unable to load quote.";
+        });
+    });
+  </script>
+</body>
+</html>
