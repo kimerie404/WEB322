@@ -18,5 +18,15 @@
         <li><a href="/solutions/projects?sector=Industry">Industry</a></li>
       </ul>
     </div>
+    <a href="/solutions/projects" class="btn btn-ghost">View All</a>
+ <% if (!session.user) { %>
+  <a href="/login" class="btn btn-ghost">Log In</a>
+<% } %>
+<% if (session.user) { %>
+  <a href="/logout" class="btn btn-ghost">Log Out</a>
+<% } %>
+
+
+    
   </div>
 </div>

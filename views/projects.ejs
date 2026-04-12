@@ -17,6 +17,10 @@
           <p class="py-6">
             Browse climate solution projects by sector.
           </p>
+          <% if (session.user){ %>
+          <a href="/solutions/addProject" class="btn btn-success">Add Projects</a>
+          <% } %>
+          
         </div>
       </div>
     </div>
@@ -36,8 +40,8 @@
             <tr>
               <td><%= project.title %></td>
               <td>
-                <a href="/solutions/projects?sector=<%= project.sector %>" class="btn btn-sm btn-outline">
-                  <%= project.sector %>
+                <a href="/solutions/projects?sector=<%= project.Sector.sector_name %>" class="btn btn-sm btn-outline">
+                  <%= project.Sector.sector_name %>
                 </a>
               </td>
               <td><%= project.summary_short %></td>

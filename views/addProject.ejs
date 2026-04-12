@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dim">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Project</title>
+  <link href="/css/main.css" rel="stylesheet">
+</head>
+<body>
+  <%- include('partials/navbar') %>
+<div class="container mx-auto px-4">
+    <div class="hero">
+      <div class="hero-content flex-col w-full">
+        
+        <h1 class="text-4xl font-bold mb-6">Add New Project</h1>
+
+        <div class="card w-full max-w-2xl bg-base-200 shadow-xl">
+          <div class="card-body">
+            
+            <form action="/solutions/addProject" method="POST">
+
+            
+              <div class="form-control mb-4">
+                <label class="label">
+                  <span class="label-text">Project Title</span>
+                </label>
+                <input type="text" name="title" class="input input-bordered w-full" required>
+              </div>
+
+            
+              <div class="form-control mb-4">
+                <label class="label">
+                  <span class="label-text">Image URL</span>
+                </label>
+                <input type="url" name="feature_img_url" class="input input-bordered w-full" required>
+              </div>
+
+            
+              <div class="form-control mb-4">
+                <label class="label">
+                  <span class="label-text">Sector</span>
+                </label>
+                <select name="sector_id" class="select select-bordered w-full" required>
+                    <option value="1">Land Sinks</option>
+                    <option value="2">Industry</option>
+                    <option value="3">Transportation</option>
+                    <option value="4">Electricity</option>
+                    <option value="5">Food, Agriculture, and Land Use</option>
+
+                </select>
+              </div>
+
+        
+              <div class="form-control mb-4">
+                <label class="label">
+                  <span class="label-text">Shor Intro</span>
+                </label>
+                <textarea name="intro_short" class="textarea textarea-bordered w-full" rows="3" required></textarea>
+              </div>
+
+
+              
+            
+              <div class="form-control mb-4">
+                <label class="label">
+                  <span class="label-text">Short Summary</span>
+                </label>
+                <textarea name="summary_short" class="textarea textarea-bordered w-full" rows="3" required></textarea>
+              </div>
+
+        
+              <div class="form-control mb-6">
+                <label class="label">
+                  <span class="label-text">Impact</span>
+                </label>
+                <textarea name="impact" class="textarea textarea-bordered w-full" rows="3" required></textarea>
+              </div>
+
+        
+              <div class="form-control mb-4">
+                <label class="label">
+                  <span class="label-text">Original URL</span>
+                </label>
+                <input type="url" name="original_source_url" class="input input-bordered w-full" required>
+              </div>
+
+
+
+              <div class="form-control">
+                <button type="submit" class="btn btn-primary w-full">
+                  Add Project
+                </button>
+              </div>
+
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</body>
+</html>
